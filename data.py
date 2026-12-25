@@ -28,7 +28,7 @@ def track_id(path):
     return p.parent.name, p.stem.split("_")[0]
 
 
-def get_loaders(root="dane", batch_size=64, val_part=0.15, seed=42):
+def get_loaders(root="data", batch_size=64, val_part=0.15, seed=42):
     train_aug = datasets.GTSRB(root, split="train", transform=train_tf, download=True)
     train_clean = datasets.GTSRB(root, split="train", transform=eval_tf, download=True)
     test = datasets.GTSRB(root, split="test", transform=eval_tf, download=True)
