@@ -1,4 +1,4 @@
-"""Ocena na zbiorze testowym:  python evaluate.py cnn"""
+"""Ocena na zbiorze testowym: python evaluate.py cnn."""
 import sys
 
 import matplotlib.pyplot as plt
@@ -12,6 +12,7 @@ name = sys.argv[1] if len(sys.argv) > 1 else "cnn"
 
 
 def main():
+    """Ocenia model na zbiorze testowym i zapisuje macierz pomyłek."""
     device = "cuda" if torch.cuda.is_available() else "cpu"
     _, _, test_dl = get_loaders()
     model = MODELS[name]().to(device)

@@ -1,4 +1,4 @@
-"""Trening:  python train.py cnn   lub   python train.py resnet18"""
+"""Trening: python train.py cnn lub python train.py resnet18."""
 import sys
 
 import torch
@@ -9,6 +9,7 @@ from model import MODELS
 
 
 def accuracy(model, loader, device):
+    """Oblicza dokładność modelu na wszystkich próbkach z loadera."""
     model.eval()
     good = total = 0
     with torch.no_grad():
@@ -19,6 +20,7 @@ def accuracy(model, loader, device):
 
 
 def main(name, epochs=10):
+    """Trenuje wskazany model i zapisuje stan o najwyższej dokładności walidacji."""
     torch.manual_seed(42)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     train_dl, val_dl, _ = get_loaders()

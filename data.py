@@ -23,12 +23,20 @@ eval_tf = transforms.Compose([
 
 
 def track_id(path):
-    """Np. 00014/00003_00021.ppm -> ('00014', '00003'): klasa i seria zdjęć."""
+    """Zwraca identyfikator klasy i serii zdjęć dla ścieżki obrazu.
+
+    Na przykład 00014/00003_00021.ppm daje ('00014', '00003').
+    """
     p = Path(path)
     return p.parent.name, p.stem.split("_")[0]
 
 
 def get_loaders(root="data", batch_size=64, val_part=0.15, seed=42):
+    """Tworzy treningowy, walidacyjny i testowy DataLoader dla zbioru GTSRB.
+
+    Podział walidacyjny jest grupowany według serii zdjęć, aby obrazy z jednej
+    serii nie znalazły się jednocześnie w treningu i walidacji.
+    """
     train_aug = datasets.GTSRB(root, split="train", transform=train_tf, download=True)
     train_clean = datasets.GTSRB(root, split="train", transform=eval_tf, download=True)
     test = datasets.GTSRB(root, split="test", transform=eval_tf, download=True)
